@@ -1,0 +1,24 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "sync_online": { "default": "mdi:cloud-sync" }
+    },
+    "button": {
+      "scan_libraries": { "default": "mdi:folder-refresh" },
+      "tidy_up": { "default": "mdi:movie-cog" }
+    },
+    "media_player": {
+      "player": { "default": "mdi:play-box-multiple" }
+    },
+    "sensor": {
+      "active_streams": { "default": "mdi:play-network" },
+      "converting": { "default": "mdi:cog-transfer" },
+      "movies": { "default": "mdi:movie-open" },
+      "shows": { "default": "mdi:television-classic" },
+      "episodes": { "default": "mdi:filmstrip" },
+      "albums": { "default": "mdi:album" },
+      "tracks": { "default": "mdi:music-note" },
+      "photos": { "default": "mdi:image-multiple" }
+    }
+  }
+}

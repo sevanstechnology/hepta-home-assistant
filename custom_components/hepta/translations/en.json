@@ -1,0 +1,77 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Connect to Hepta",
+        "description": "Enter the address you use to open Hepta in a browser.",
+        "data": {
+          "url": "Server address",
+          "verify_ssl": "Verify the SSL certificate",
+          "token": "Integration token (optional)"
+        },
+        "data_description": {
+          "url": "For example http://192.168.1.20:7777 or https://my.hepta.stream",
+          "verify_ssl": "Turn off only for a self-signed certificate.",
+          "token": "Leave empty to link with a code instead. Tokens are made in Hepta under Admin › Smart home."
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Hepta found",
+        "description": "Add the Hepta server **{name}** ({url})?"
+      },
+      "reauth_confirm": {
+        "title": "Link Hepta again",
+        "description": "The Hepta server at {url} no longer accepts this link - it may have been unlinked. Continue to link it again with a code, or paste a new token.",
+        "data": {
+          "token": "Integration token (optional)"
+        }
+      },
+      "reconfigure": {
+        "title": "Change the Hepta address",
+        "data": {
+          "url": "Server address",
+          "verify_ssl": "Verify the SSL certificate"
+        }
+      }
+    },
+    "progress": {
+      "wait_for_link": "In Hepta, open **Admin › Smart home** ({admin_url}), choose **Enter a link code** and type:\n\n## {code}\n\nThis continues by itself as soon as the code is entered. The code works for 15 minutes."
+    },
+    "error": {
+      "cannot_connect": "Could not reach a Hepta server at that address. Check it opens in a browser from this network.",
+      "not_hepta": "That address answered, but it is not a Hepta server.",
+      "invalid_auth": "That token was not accepted by this Hepta server.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This Hepta server is already set up.",
+      "cannot_connect": "Could not reach the Hepta server.",
+      "not_hepta": "That is not a Hepta server.",
+      "link_timeout": "The link code was not entered in time. Start again to get a new code.",
+      "reauth_successful": "Hepta is linked again.",
+      "reconfigure_successful": "The Hepta address was updated.",
+      "wrong_server": "That address belongs to a different Hepta server."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "scanning": { "name": "Library scan" },
+      "sync_online": { "name": "Hepta Sync {name}" }
+    },
+    "button": {
+      "scan_libraries": { "name": "Scan libraries" },
+      "tidy_up": { "name": "Tidy up movie files" }
+    },
+    "sensor": {
+      "active_streams": { "name": "Playing now", "unit_of_measurement": "streams" },
+      "converting": { "name": "Transcoding", "unit_of_measurement": "streams" },
+      "movies": { "name": "Movies", "unit_of_measurement": "movies" },
+      "shows": { "name": "TV shows", "unit_of_measurement": "shows" },
+      "episodes": { "name": "Episodes", "unit_of_measurement": "episodes" },
+      "albums": { "name": "Albums", "unit_of_measurement": "albums" },
+      "tracks": { "name": "Songs", "unit_of_measurement": "songs" },
+      "photos": { "name": "Photos", "unit_of_measurement": "photos" }
+    }
+  }
+}
