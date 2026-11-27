@@ -103,6 +103,7 @@ class HeptaConfigFlow(ConfigFlow, domain=DOMAIN):
             step_id="user",
             data_schema=self.add_suggested_values_to_schema(USER_SCHEMA, {k: v for k, v in (user_input or {}).items() if k != CONF_TOKEN}),
             errors=errors,
+            description_placeholders={"local_example": "http://192.168.1.20:7777", "cloud_example": "https://my.hepta.stream/yourname"},
         )
 
     async def async_step_zeroconf(self, discovery_info: ZeroconfServiceInfo) -> ConfigFlowResult:
