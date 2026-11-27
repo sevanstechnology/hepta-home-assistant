@@ -172,3 +172,14 @@ async def test_reconfigure(hass: HomeAssistant, aioclient_mock: AiohttpClientMoc
     assert result["reason"] == "reconfigure_successful"
     assert entry.data[CONF_URL] == "https://my.hepta.stream"
     assert entry.data[CONF_TOKEN] == TOKEN
+
+
+def test_normalize_url_keeps_portal_paths() -> None:
+    """Hepta Cloud portals live under a path; pasted app pages are dropped."""
+    from custom_components.hepta.api import normalize_url
+
+    assert normalize_url("https://app.hepta.stream/cloud/ec8ede8958970") == "https://app.hepta.stream/cloud/ec8ede8958970"
+    assert normalize_url("https://app.hepta.stream/cloud/ec8ede8958970/admin/#/integrations") == "https://app.hepta.stream/cloud/ec8ede8958970"
+    assert normalize_url("https://my.hepta.stream/steve/") == "https://my.hepta.stream/steve"
+    assert normalize_url("192.168.1.20:7777/admin/") == "http://192.168.1.20:7777"
+    assert normalize_url("https://my.hepta.stream/") == "https://my.hepta.stream"

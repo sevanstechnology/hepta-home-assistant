@@ -31,6 +31,9 @@ class HeptaNotFoundError(HeptaError):
     """The thing asked for does not exist (or the player is offline)."""
 
 
+APP_PAGES = {"admin", "signage", "control", "link", "api", "index.html"}
+
+
 def normalize_url(url: str) -> str:
     """Turn what people paste ("192.168.1.20:7777", "https://x/admin/#/") into a base URL."""
     url = url.strip()
@@ -39,7 +42,15 @@ def normalize_url(url: str) -> str:
     parsed = URL(url)
     if not parsed.host:
         raise ValueError("No host in URL")
-    return str(parsed.with_path("/").with_query(None).with_fragment(None)).rstrip("/")
+    # Keep the path: a Hepta Cloud portal lives under one (https://app.hepta.stream/cloud/<site>,
+    # https://my.hepta.stream/<name>). Drop a page of the app that was pasted with it.
+    parts = [p for p in parsed.path.split("/") if p]
+    for i, p in enumerate(parts):
+        if p.lower() in APP_PAGES:
+            parts = parts[:i]
+            break
+    path = "/" + "/".join(parts)
+    return str(parsed.with_path(path).with_query(None).with_fragment(None)).rstrip("/")
 
 
 class HeptaClient:
@@ -56,6 +67,7 @@ class HeptaClient:
         """Initialize."""
         self._session = session
         self.url = url.rstrip("/")
+        self.last_url = ""
         self._token = token
         self._verify_ssl = verify_ssl
         self._timeout = timeout
@@ -87,6 +99,7 @@ class HeptaClient:
         try:
             async with asyncio.timeout(self._timeout):
                 resp = await self._session.request(method, self.absolute(path), **kwargs)
+                self.last_url = str(resp.url)
                 if raw and resp.status < 400:
                     return await resp.read(), resp.content_type
                 try:
@@ -107,7 +120,13 @@ class HeptaClient:
     # Pairing (no token needed)
     async def discover(self) -> dict[str, Any]:
         """Identify the server: {serverId, name, version, product}."""
-        return await self._request("GET", "/api/integrations/discover", auth=False)
+        data = await self._request("GET", "/api/integrations/discover", auth=False)
+        # A short address (my.hepta.stream/<name>) forwards to the portal: keep talking to where it went.
+        end = "/api/integrations/discover"
+        final = getattr(self, "last_url", "") or ""
+        if final.split("?")[0].endswith(end):
+            self.url = final.split("?")[0][: -len(end)].rstrip("/")
+        return data
 
     async def register(self, name: str) -> dict[str, Any]:
         """Ask for a link code: {id, code, pollKey}."""

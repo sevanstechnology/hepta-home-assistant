@@ -54,7 +54,9 @@ class HeptaConfigFlow(ConfigFlow, domain=DOMAIN):
             return "cannot_connect"
         self._verify = verify
         try:
-            info = await self._client().discover()
+            client = self._client()
+            info = await client.discover()
+            self._url = client.url   # where the server really is, after any forwarding
         except HeptaConnectionError:
             return "cannot_connect"
         except HeptaError:
